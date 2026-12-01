@@ -45,9 +45,6 @@ public class PlayerCamera : MonoBehaviour
 
         _yRotation = Mathf.Clamp(_yRotation, _xLowClamp, _xHeightClamp);
 
-        Debug.Log("The y rotation value: " + _yRotation);
-        Debug.Log("The x rotation value: " + _xRotation);
-
         _cameraHolder.eulerAngles = new Vector3(_yRotation, _xRotation, 0) * _rotationSpeed;
     }
 

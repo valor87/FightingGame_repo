@@ -25,25 +25,31 @@ public class PlayerMovement : MonoBehaviour
         _playerCamrea = GetComponent<PlayerCamera>();
         _thisRigidbody = GetComponent<Rigidbody>();
     }
-
-    // Update is called once per frame
-    void FixedUpdate()
+    private void Update()
     {
-        movementInput();
-        rotationInput();
         debugDrawRoatation(_amountOfPoints, transform.position, _laserSize);
     }
-
-    void movementInput()
+    void FixedUpdate()
     {
-        Vector3 inputVelocty = new Vector3(_inputController.moveValue.x, 0, _inputController.moveValue.y);
+        movementInput(_movementSpeed);
+        rotationInput();
+    }
 
+    void movementInput(float _moveSpeed)
+    {
+        if (_inputController.isSprinting())
+        {
+            _moveSpeed = _moveSpeed * 2;
+        }
+
+
+        _thisRigidbody.position += (_playerCamrea.forwadLookRotation() * (_inputController.moveValue.y) +
+                                    _playerCamrea.rightLookRotation() * (_inputController.moveValue.x)) * _moveSpeed  * Time.fixedDeltaTime;
     }
 
     void rotationInput()
     {
         Vector3 inputValue = new Vector3(_inputController.lookValue.x, 0, _inputController.lookValue.y);
-        _thisRigidbody.position += ((_playerCamrea.forwadLookRotation()) * (_inputController.moveValue.y * _movementSpeed)) * Time.fixedDeltaTime;
     }
 
     void debugDrawRoatation(int _amountOfPoint, Vector3 playerPos, float laserSize)
