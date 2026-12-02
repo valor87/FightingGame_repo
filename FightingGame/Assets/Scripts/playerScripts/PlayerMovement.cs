@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 [RequireComponent(typeof(PlayerInputController))]
 [RequireComponent(typeof(Rigidbody))]
 
@@ -13,11 +14,24 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float _rotationSpeed;
     [SerializeField] int _amountOfPoints = 12;
     [SerializeField] float _laserSize = 5;
-    
+
+    [Header("Player Dodging")]
+    [SerializeField] private float _dodgeAmount = 40;
+    [SerializeField] private float _dodgeTime = 1;
+
     private PlayerInputController _inputController;
     private PlayerCamera _playerCamrea;
     private Rigidbody _thisRigidbody;
 
+
+    private enum dodge 
+    { 
+        beginDodge,
+        dodging,
+        endDodge,
+    }
+
+    private dodge dodgeState;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -31,31 +45,51 @@ public class PlayerMovement : MonoBehaviour
     }
     void FixedUpdate()
     {
-        movementInput(_movementSpeed);
-        rotationInput();
+        preformMovementInput(_movementSpeed);
+        preformDodge();
     }
 
-    void movementInput(float _moveSpeed)
+    void preformMovementInput(float _moveSpeed)
     {
         if (_inputController.isSprinting())
         {
             _moveSpeed = _moveSpeed * 2;
         }
 
-
         _thisRigidbody.position += (_playerCamrea.forwadLookRotation() * (_inputController.moveValue.y) +
-                                    _playerCamrea.rightLookRotation() * (_inputController.moveValue.x)) * _moveSpeed  * Time.fixedDeltaTime;
+                                    _playerCamrea.rightLookRotation() * (_inputController.moveValue.x)) * _moveSpeed * Time.fixedDeltaTime;
     }
 
-    void rotationInput()
+    void preformDodge()
     {
-        Vector3 inputValue = new Vector3(_inputController.lookValue.x, 0, _inputController.lookValue.y);
+        if (_inputController.isDodging() && dodgeState == dodge.beginDodge)
+        {
+            dodgeState = dodge.dodging;
+        }
+
+        float timer = 0;
+
+        while (dodgeState == dodge.dodging)
+        {
+            _thisRigidbody.position += transform.forward * (_movementSpeed / _dodgeAmount);
+            timer += Time.deltaTime;
+
+            if (timer >= _dodgeTime)
+            {
+                dodgeState = dodge.endDodge;
+            }
+        }
+
+        if (!_inputController.isDodging() && dodgeState == dodge.endDodge)
+        {
+            dodgeState = dodge.beginDodge;
+        }
     }
 
     void debugDrawRoatation(int _amountOfPoint, Vector3 playerPos, float laserSize)
     {
         Color lineColor = Color.green;
-        float angleStep = 360f/_amountOfPoint;
+        float angleStep = 360f / _amountOfPoint;
         float radius = angleStep * Mathf.Deg2Rad;
         List<Vector3> points = new List<Vector3>();
 
@@ -72,4 +106,6 @@ public class PlayerMovement : MonoBehaviour
             Debug.DrawLine(transform.position + points[i], transform.position + points[i + 1], lineColor);
         }
     }
+
+
 }

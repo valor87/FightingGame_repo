@@ -577,7 +577,7 @@ MonoBehaviour:
       - m_Target: {fileID: 662280609}
         m_TargetAssemblyTypeName: PlayerInputController, Assembly-CSharp
         m_MethodName: attackEvent
-        m_Mode: 1
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -593,7 +593,7 @@ MonoBehaviour:
       - m_Target: {fileID: 662280609}
         m_TargetAssemblyTypeName: PlayerInputController, Assembly-CSharp
         m_MethodName: dodgeEvent
-        m_Mode: 1
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -609,7 +609,7 @@ MonoBehaviour:
       - m_Target: {fileID: 662280609}
         m_TargetAssemblyTypeName: PlayerInputController, Assembly-CSharp
         m_MethodName: interactEvent
-        m_Mode: 1
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -657,6 +657,8 @@ MonoBehaviour:
   _rotationSpeed: 0
   _amountOfPoints: 12
   _laserSize: 5
+  _dodgeAmount: 80
+  _dodgeTime: 5
 --- !u!54 &662280612
 Rigidbody:
   m_ObjectHideFlags: 0
