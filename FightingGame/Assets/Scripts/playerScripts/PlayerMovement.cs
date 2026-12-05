@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using System.Collections;
 [RequireComponent(typeof(PlayerInputController))]
 [RequireComponent(typeof(Rigidbody))]
 
@@ -24,8 +25,8 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody _thisRigidbody;
 
 
-    private enum dodge 
-    { 
+    private enum dodge
+    {
         beginDodge,
         dodging,
         endDodge,
@@ -46,6 +47,7 @@ public class PlayerMovement : MonoBehaviour
     void FixedUpdate()
     {
         preformMovementInput(_movementSpeed);
+        rotateMovement();
         preformDodge();
     }
 
@@ -59,25 +61,28 @@ public class PlayerMovement : MonoBehaviour
         _thisRigidbody.position += (_playerCamrea.forwadLookRotation() * (_inputController.moveValue.y) +
                                     _playerCamrea.rightLookRotation() * (_inputController.moveValue.x)) * _moveSpeed * Time.fixedDeltaTime;
     }
-
+    void rotateMovement()
+    {
+       // change the roation form following the camerea to rotate based on
+       // the players direction of movement
+        Vector2 _roationInput = _playerCamrea._cameraHolder.eulerAngles;
+        _roationInput.x = 0;
+        
+        Quaternion _deltaRotation = Quaternion.Euler(_roationInput);
+        _thisRigidbody.rotation = Quaternion.Lerp(_thisRigidbody.rotation, _deltaRotation, 1);
+    }
     void preformDodge()
     {
+        // before starting the roll sample the position that they player is
+        //going to, if its in a collider have the end position be the face of
+        // the collider
+
+        Vector3 _dodgeEndtransoform = transform.position + (transform.forward * _dodgeAmount);
+
         if (_inputController.isDodging() && dodgeState == dodge.beginDodge)
         {
             dodgeState = dodge.dodging;
-        }
-
-        float timer = 0;
-
-        while (dodgeState == dodge.dodging)
-        {
-            _thisRigidbody.position += transform.forward * (_movementSpeed / _dodgeAmount);
-            timer += Time.deltaTime;
-
-            if (timer >= _dodgeTime)
-            {
-                dodgeState = dodge.endDodge;
-            }
+            StartCoroutine(preformDodgeAni(_dodgeEndtransoform, _dodgeTime));
         }
 
         if (!_inputController.isDodging() && dodgeState == dodge.endDodge)
@@ -107,5 +112,22 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    IEnumerator preformDodgeAni(Vector3 _endTransform, float _dodgeTime)
+    {
+        float timer = 0;
+        Vector3 startPosition = _thisRigidbody.position;
+        while (true)
+        {
+            _thisRigidbody.position = Vector3.Lerp(startPosition, _endTransform, (timer / _dodgeTime));
+            timer += Time.fixedDeltaTime;
+
+            if (timer >= _dodgeTime)
+            {
+                dodgeState = dodge.endDodge;
+                break;
+            }
+            yield return new WaitForEndOfFrame();
+        }
+    }
 
 }
