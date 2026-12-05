@@ -169,6 +169,17 @@
                 },
                 {
                     "name": "",
+                    "id": "75ab9812-d31b-4fc1-9858-42f84106a911",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Attack",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "e8599c40-469f-4baa-9cc5-e5848a86e17c",
                     "path": "<Gamepad>/buttonEast",
                     "interactions": "",
@@ -180,8 +191,30 @@
                 },
                 {
                     "name": "",
+                    "id": "a35eb5b7-a11c-4082-a568-9528b27239a9",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Roll",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "a65e7f6b-aaec-48b3-8e58-ecd11032d614",
                     "path": "<Gamepad>/buttonSouth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "78857dd3-0d11-44cb-81ae-9eea0422a168",
+                    "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
