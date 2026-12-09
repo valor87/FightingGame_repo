@@ -3,7 +3,7 @@ using UnityEngine;
 public class PlayerCamera : MonoBehaviour
 {
     [Header("Player Camrera Input")]
-    public Transform _cameraHolder;
+    [SerializeField] Transform _cameraHolder;
     [SerializeField] private float _rotationSpeed;
     [SerializeField] private float _xHeightClamp = 30;
     [SerializeField] private float _xLowClamp = 30;
