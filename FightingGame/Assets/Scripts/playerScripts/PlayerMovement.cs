@@ -65,11 +65,20 @@ public class PlayerMovement : MonoBehaviour
     {
        // change the roation form following the camerea to rotate based on
        // the players direction of movement
-        Vector2 _roationInput = _playerCamrea._cameraHolder.eulerAngles;
-        _roationInput.x = 0;
+        Vector3 _roationInput = Vector3.zero;
+        _roationInput.x = _inputController.moveValue.x;
+        _roationInput.z = _inputController.moveValue.y;
+        float stepValue = _rotationSpeed * Time.deltaTime;
+        Vector3 cameraForward = _playerCamrea.transform.position;
         
-        Quaternion _deltaRotation = Quaternion.Euler(_roationInput);
-        _thisRigidbody.rotation = Quaternion.Lerp(_thisRigidbody.rotation, _deltaRotation, 1);
+        _roationInput = cameraForward + _roationInput;
+        Vector3 inputDirection = (transform.position + _roationInput) - transform.position;
+        Vector3 newDirection = Vector3.RotateTowards(transform.forward, inputDirection, stepValue, 0.0f);
+        
+        Debug.DrawRay(transform.position, newDirection);
+        newDirection.y = 0.0f;
+        Quaternion rotation = Quaternion.LookRotation(newDirection);
+        _thisRigidbody.rotation = Quaternion.RotateTowards(_thisRigidbody.rotation, rotation, stepValue);
     }
     void preformDodge()
     {
