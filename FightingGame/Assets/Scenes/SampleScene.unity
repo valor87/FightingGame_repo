@@ -1040,6 +1040,7 @@ MonoBehaviour:
   _rotationSpeed: 80
   _xHeightClamp: 0.4
   _xLowClamp: -0.25
+  _yLookDeadSpace: 0.25
   _cameraTransform: {fileID: 1136175924}
   _movingCameraStart: {fileID: 1412100422}
   _movingStaticPosition: {fileID: 1449481629}
