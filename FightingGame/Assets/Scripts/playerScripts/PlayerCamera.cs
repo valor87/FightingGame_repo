@@ -7,6 +7,7 @@ public class PlayerCamera : MonoBehaviour
     [SerializeField] private float _rotationSpeed;
     [SerializeField] private float _xHeightClamp = 30;
     [SerializeField] private float _xLowClamp = 30;
+    [SerializeField] private float _yLookDeadSpace = .25f;
 
     [Header("Running Movement Change")]
     [SerializeField] private Transform _cameraTransform;
@@ -40,8 +41,12 @@ public class PlayerCamera : MonoBehaviour
 
     private void cameraInputRotation()
     {
+        if (_playerInput.lookValue.y < -_yLookDeadSpace || _playerInput.lookValue.y > _yLookDeadSpace)
+        {
+            _yRotation += _playerInput.lookValue.y * Time.deltaTime;
+        }
+
         _xRotation += _playerInput.lookValue.x * Time.deltaTime;
-        _yRotation += _playerInput.lookValue.y * Time.deltaTime;
 
         _yRotation = Mathf.Clamp(_yRotation, _xLowClamp, _xHeightClamp);
 
