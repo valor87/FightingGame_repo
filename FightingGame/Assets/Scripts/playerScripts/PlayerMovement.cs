@@ -1,7 +1,7 @@
-using UnityEngine;
-using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem.XInput;
 [RequireComponent(typeof(PlayerInputController))]
 [RequireComponent(typeof(Rigidbody))]
 
@@ -58,27 +58,24 @@ public class PlayerMovement : MonoBehaviour
             _moveSpeed = _moveSpeed * 2;
         }
 
-        _thisRigidbody.position += (_playerCamrea.forwadLookRotation() * (_inputController.moveValue.y) +
-                                    _playerCamrea.rightLookRotation() * (_inputController.moveValue.x)) * _moveSpeed * Time.fixedDeltaTime;
+        Vector3 movementValue = (_playerCamrea.forwadLookRotation() * _inputController.moveValue.y +
+                                    _playerCamrea.rightLookRotation() * _inputController.moveValue.x);
+        movementValue.y = 0;
+        _thisRigidbody.position += movementValue * _moveSpeed * Time.fixedDeltaTime;
     }
     void rotateMovement()
     {
-       // change the roation form following the camerea to rotate based on
-       // the players direction of movement
-        Vector3 _roationInput = Vector3.zero;
-        _roationInput.x = _inputController.moveValue.x;
-        _roationInput.z = _inputController.moveValue.y;
-        float stepValue = _rotationSpeed * Time.deltaTime;
-        Vector3 cameraForward = _playerCamrea.transform.position;
+        // change the roation form following the camerea to rotate based on
+        // the players direction of movement
+
+        Vector3 _lookDirection = (_playerCamrea.forwadLookRotation() * _inputController.moveValue.y +
+                                  _playerCamrea.rightLookRotation() * _inputController.moveValue.x);
+        _lookDirection.y = 0;
+        Debug.DrawLine(transform.position, _lookDirection + transform.position);
+        float singleStep = _movementSpeed * Time.fixedDeltaTime;
+        Vector3 newDirection = Vector3.RotateTowards(transform.forward, _lookDirection, singleStep, 0.0f);
         
-        _roationInput = cameraForward + _roationInput;
-        Vector3 inputDirection = (transform.position + _roationInput) - transform.position;
-        Vector3 newDirection = Vector3.RotateTowards(transform.forward, inputDirection, stepValue, 0.0f);
-        
-        Debug.DrawRay(transform.position, newDirection);
-        newDirection.y = 0.0f;
-        Quaternion rotation = Quaternion.LookRotation(newDirection);
-        _thisRigidbody.rotation = Quaternion.RotateTowards(_thisRigidbody.rotation, rotation, stepValue);
+        _thisRigidbody.rotation = Quaternion.LookRotation(newDirection);
     }
     void preformDodge()
     {

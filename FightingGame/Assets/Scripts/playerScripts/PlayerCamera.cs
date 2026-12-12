@@ -92,4 +92,8 @@ public class PlayerCamera : MonoBehaviour
     {
         return _cameraHolder.right;
     }
+    public Vector3 cameraLocation()
+    {
+        return _cameraHolder.transform.GetChild(0).transform.position;
+    }
 }
