@@ -9,7 +9,7 @@ public class PlayerMovement : MonoBehaviour
 {
     [Header("Player Movement")]
     [SerializeField] private float _movementSpeed = 3;
-
+    [SerializeField] private float _characterRotationSpeed = 5;
 
     [Header("Player Rotation")]
     [SerializeField] float _rotationSpeed;
@@ -65,26 +65,35 @@ public class PlayerMovement : MonoBehaviour
     }
     void rotateMovement()
     {
-        // change the roation form following the camerea to rotate based on
-        // the players direction of movement
+        if (dodgeState != dodge.beginDodge)
+            return;
 
+        // Get the vector direction of where the player is moving towards
         Vector3 _lookDirection = (_playerCamrea.forwadLookRotation() * _inputController.moveValue.y +
                                   _playerCamrea.rightLookRotation() * _inputController.moveValue.x);
+        // zero out the y so the character does not rotation up
         _lookDirection.y = 0;
+
         Debug.DrawLine(transform.position, _lookDirection + transform.position);
-        float singleStep = _movementSpeed * Time.fixedDeltaTime;
+        // the rotate amount per frame
+        float singleStep = _characterRotationSpeed * Time.fixedDeltaTime;
+        // get the rotate value from the current rotation to the desired one
         Vector3 newDirection = Vector3.RotateTowards(transform.forward, _lookDirection, singleStep, 0.0f);
-        
+        // apply the rotation to the rigidbody
         _thisRigidbody.rotation = Quaternion.LookRotation(newDirection);
     }
     void preformDodge()
     {
-        // before starting the roll sample the position that they player is
-        //going to, if its in a collider have the end position be the face of
-        // the collider
-
+        // Get the sample for the end of dodge location
         Vector3 _dodgeEndtransoform = transform.position + (transform.forward * _dodgeAmount);
 
+        // sample of the position is in another collider
+        RaycastHit hit;
+        if (Physics.Raycast(transform.position, transform.forward, out hit, _dodgeAmount))
+        {
+            _dodgeEndtransoform = hit.point;
+        }
+        // preform dodge
         if (_inputController.isDodging() && dodgeState == dodge.beginDodge)
         {
             dodgeState = dodge.dodging;

@@ -991,6 +991,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   _movementSpeed: 3
+  _characterRotationSpeed: 4
   _rotationSpeed: 1
   _amountOfPoints: 12
   _laserSize: 5
