@@ -30,6 +30,9 @@ public class PlayerCamera : MonoBehaviour
         _playerMovement = GetComponent<PlayerMovement>();
         _movingCameraStart.position = _cameraTransform.position;
         _movingCameraStart.rotation = _cameraTransform.rotation;
+
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
     }
 
     // Update is called once per frame
@@ -64,7 +67,7 @@ public class PlayerCamera : MonoBehaviour
 
         if (movementValue != Vector3.zero && _switchAni)
         {
-            preformMovement(_movingCameraStart, _movingStaticPosition);
+            preformMovement(_movingCameraStart, _movingStaticPosition, _movementTime);
         } 
         else if (movementValue == Vector3.zero && _switchAni)
         {
@@ -72,9 +75,9 @@ public class PlayerCamera : MonoBehaviour
             _switchAni = false;
         }
 
-        if (movementValue == Vector3.zero && !_switchAni) 
+        if (movementValue == Vector3.zero && !_switchAni)
         {
-            preformMovement(_movingStaticPosition, _movingCameraStart);
+            preformMovement(_movingStaticPosition, _movingCameraStart, _movementTime);
         } 
         else if (movementValue != Vector3.zero && !_switchAni!)
         {
@@ -83,7 +86,7 @@ public class PlayerCamera : MonoBehaviour
         }
     }
     
-    void preformMovement(Transform startTransform, Transform endTransform)
+    void preformMovement(Transform startTransform, Transform endTransform, float _movementTime)
     {
         _cameraTransform.rotation = Quaternion.Lerp(startTransform.rotation, endTransform.rotation, _movementCurve.Evaluate(_aniTime / _movementTime));
         _cameraTransform.position = Vector3.Lerp(startTransform.position, endTransform.position, _movementCurve.Evaluate(_aniTime / _movementTime));

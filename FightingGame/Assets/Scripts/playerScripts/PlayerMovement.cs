@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem.XInput;
 [RequireComponent(typeof(PlayerInputController))]
 [RequireComponent(typeof(Rigidbody))]
 
@@ -74,7 +73,6 @@ public class PlayerMovement : MonoBehaviour
         // zero out the y so the character does not rotation up
         _lookDirection.y = 0;
 
-        Debug.DrawLine(transform.position, _lookDirection + transform.position);
         // the rotate amount per frame
         float singleStep = _characterRotationSpeed * Time.fixedDeltaTime;
         // get the rotate value from the current rotation to the desired one
@@ -84,12 +82,17 @@ public class PlayerMovement : MonoBehaviour
     }
     void preformDodge()
     {
-        // Get the sample for the end of dodge location
-        Vector3 _dodgeEndtransoform = transform.position + (transform.forward * _dodgeAmount);
+        // Get the vector direction of where the player is moving towards
+        Vector3 _lookDirection = (_playerCamrea.forwadLookRotation() * _inputController.moveValue.y +
+                                  _playerCamrea.rightLookRotation() * _inputController.moveValue.x);
+        // zero out the y so the character does not rotation up
+        _lookDirection.y = 0;
 
+        // Get the sample for the end of dodge location
+        Vector3 _dodgeEndtransoform = transform.position + (_lookDirection * _dodgeAmount);
         // sample of the position is in another collider
         RaycastHit hit;
-        if (Physics.Raycast(transform.position, transform.forward, out hit, _dodgeAmount))
+        if (Physics.Raycast(transform.position, _lookDirection, out hit, _dodgeAmount))
         {
             _dodgeEndtransoform = hit.point;
         }
@@ -97,6 +100,7 @@ public class PlayerMovement : MonoBehaviour
         if (_inputController.isDodging() && dodgeState == dodge.beginDodge)
         {
             dodgeState = dodge.dodging;
+            _thisRigidbody.rotation = Quaternion.LookRotation(_lookDirection);
             StartCoroutine(preformDodgeAni(_dodgeEndtransoform, _dodgeTime));
         }
 
