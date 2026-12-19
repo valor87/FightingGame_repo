@@ -4,3 +4,11 @@ public enum EventInput
     KeyboardAndMouse,
     Gamepad,
 }
+
+public enum AttackState 
+{
+    None,
+    Attack1,
+    Attack2,
+    Attack3,
+}
